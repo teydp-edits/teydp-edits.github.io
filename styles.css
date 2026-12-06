@@ -212,3 +212,4 @@ input,textarea{transition:border-color .2s ease}
 .reach{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:14px}.reach li{display:grid;grid-template-columns:96px 1fr;align-items:baseline;gap:12px}.reach span{font-size:13px;color:var(--mute)}.reach a{font-weight:600;overflow-wrap:anywhere;min-height:24px}
 @media(max-width:560px){.hlogo svg{width:68%}}
 @media(max-width:760px){.whyl{grid-template-columns:1fr;gap:28px}.reach li{grid-template-columns:1fr;gap:2px}.reach a{overflow-wrap:normal}}
+.toolnote{font-size:13px;margin:14px 0 0}

@@ -10,7 +10,7 @@ const V=[
  ["audio-desc","The Hidden Comedy in Barbie","Cinematography for Actors","0:33"]];
 const H=[["hdmi","HDMI: Connect the Future Today","Brand bumper for HDMI, through CFA","0:35"],["fc-trailer","Film Challenge Trailer","Sponsor trailer","0:41"],["workshops","CFA Workshops Compilation","Highlight reel","0:38"],["anxiety","How Filmmakers Show Anxiety","Technique short","0:29"],["composition","Composition Techniques","Technique short","0:34"],["eight","Eight Shots in One Room","Technique short","0:24"]];
 const F=[
- {img:"sinoka.jpg",kind:"Short film",t:"Sino Ka?",m:[["Role","Story, director and editor"],["Screenplay","Christine Kellie Tolentino"],["For","Faith Lens 2026"],["Length","5:00"],["Language","Tagalog, English subtitles"]],d:"On a stormy night, a teen must comfort the grandfather who no longer remembers him."},
+ {img:"sinoka.jpg",kind:"Short film",t:"Sino Ka?",m:[["Role","Story, director and editor"],["Screenplay","Christine Kellie Tolentino"],["For","Faith Lens 2026"],["Award","Best in Cinematography"],["Length","5:00"],["Language","Tagalog, English subtitles"]],d:"On a stormy night, a teen must comfort the grandfather who no longer remembers him."},
  {img:"icp.jpg",kind:"Documentary",t:"ICP History",m:[["Role","Editor"],["For","ICP Tayuman"],["Length","5:04"],["Language","Tagalog, with subtitles"]],d:"The history of a Manila parish, written and paced as a short documentary."},
  {img:"socom.jpg",kind:"Recruitment",t:"Serve with your talent",m:[["Role","Editor"],["For","ICP Tayuman Social Communications"],["Length","2:00"],["Language","Tagalog, with subtitles"]],d:"A two-minute call for volunteers, told by the members who already serve."},
  {img:"trailer.jpg",kind:"Trailer",t:"Quarterly Film Challenge",m:[["Role","Editor"],["For","Cinematography for Actors"],["Length","1:01"]],d:"A trailer cut from the films made in CFA’s quarterly challenge."}];
@@ -62,4 +62,7 @@ const pad=n=>String(n).padStart(2,'0');
 const pz=document.getElementById('pause');pz.addEventListener('click',()=>{if(vid.paused){vid.play();pz.textContent='Pause';pz.setAttribute('aria-label','Pause the loop')}else{vid.pause();pz.textContent='Play';pz.setAttribute('aria-label','Play the loop')}});if(matchMedia('(prefers-reduced-motion: reduce)').matches){vid.removeAttribute('autoplay');vid.pause();pz.textContent='Play'}
 setInterval(()=>{const t=vid.currentTime||0;tc.textContent=`00:00:${pad(Math.floor(t))}:${pad(Math.floor((t%1)*24))}`},100);
 
+
+/* CV: open in a new tab and download */
+document.getElementById('cv').addEventListener('click',e=>{e.preventDefault();const u='Tey-Dela-Pena-CV.pdf';window.open(u,'_blank');const a=document.createElement('a');a.href=u;a.download='Tey-Dela-Pena-CV.pdf';document.body.appendChild(a);a.click();a.remove();});
 }
