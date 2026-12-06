@@ -35,10 +35,12 @@ const VIM={zambales:["1253042799","9b6a5c904f"],showreel:["1250809230"],"hdmi":[
 const lb=document.getElementById('lb'),pl=document.getElementById('player'),lt=document.getElementById('lbt'),fr=pl.parentElement;
 let last=null;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;const v=VIM[b.dataset.open];if(!v)return;last=b;
-  const q=new URLSearchParams({autoplay:'1',title:'0',byline:'0',portrait:'0',dnt:'1'});if(v[1])q.set('h',v[1]);
+  const touch=matchMedia('(hover:none),(pointer:coarse)').matches;
+  /* phones block autoplay with sound, so there the first tap is on Vimeo's own play button and it plays unmuted */
+  const q=new URLSearchParams({autoplay:touch?'0':'1',muted:'0',title:'0',byline:'0',portrait:'0',dnt:'1'});if(v[1])q.set('h',v[1]);
   pl.src='https://player.vimeo.com/video/'+encodeURIComponent(v[0])+'?'+q.toString();fr.classList.toggle('v',!!v[2]);lt.textContent=b.dataset.t;lb.classList.add('on');document.getElementById('lbx').focus()});
 /* captions start off; viewers can turn them on in the player */
-pl.addEventListener('load',()=>{if(!pl.src.includes('player.vimeo.com'))return;const off=()=>{try{pl.contentWindow.postMessage(JSON.stringify({method:'disableTextTrack'}),'https://player.vimeo.com')}catch(e){}};off();setTimeout(off,800);setTimeout(off,2000)});
+pl.addEventListener('load',()=>{if(!pl.src.includes('player.vimeo.com'))return;const off=()=>{try{const w=pl.contentWindow,o='https://player.vimeo.com';w.postMessage(JSON.stringify({method:'disableTextTrack'}),o);w.postMessage(JSON.stringify({method:'setMuted',value:false}),o);w.postMessage(JSON.stringify({method:'setVolume',value:1}),o)}catch(e){}};off();setTimeout(off,800);setTimeout(off,2000)});
 const close=()=>{lb.classList.remove('on');pl.src='about:blank';last&&last.focus()};
 document.getElementById('lbx').addEventListener('click',close);
 lb.addEventListener('click',e=>{if(e.target===lb)close()});
